@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cobweb documentation</title>
+  <meta name="description" content="How to use Cobweb to find stale, orphaned and duplicate pages in a Confluence space, and how each result is worked out.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Cobweb</a>
+  <nav aria-label="Site"><a href="docs.html" aria-current="page">Documentation</a><a href="support.html">Support</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+  <h1>Documentation</h1>
+  <p class="lead">Cobweb finds the stale, orphaned and duplicate pages of a Confluence space. It reads; it never changes a page.</p>
+
+  <h2>Open it</h2>
+  <ol>
+    <li>A Confluence admin installs Cobweb from the Atlassian Marketplace.</li>
+    <li>In Confluence, open <strong>Apps</strong> in the navigation and choose <strong>Cobweb</strong>.</li>
+    <li>Choose a space. Type part of its name or key to narrow the list.</li>
+    <li>Choose what counts as stale, from 3 months to 3 years without an update.</li>
+    <li>Choose <strong>Scan space</strong>.</li>
+  </ol>
+  <p>Cobweb is also in each space's settings, under <strong>Integrations</strong>, with that space already chosen. Personal spaces are not in the picker; open Cobweb from a personal space's settings to scan it.</p>
+  <p>Anyone who can use Confluence can run a scan. Each person gets a report of the pages they are allowed to see.</p>
+
+  <h2>The four views</h2>
+  <p>After a scan, four counts appear. Each one opens a list.</p>
+  <table>
+    <tr><th scope="row">Stale</th><td>Pages nobody has updated for the period you chose. Tick <strong>Only pages nobody opened</strong> to keep just the ones with no views since that date.</td></tr>
+    <tr><th scope="row">Orphaned</th><td>Stale pages that no other page in the space links to and that have no child pages. Nothing leads a reader to them and nothing hangs below them, so they are the safest to archive first. Untick <strong>Stale pages only</strong> to see every such page, whatever its age.</td></tr>
+    <tr><th scope="row">Likely duplicates</th><td>Groups of pages with the same or nearly the same text, or with the same title apart from a marker such as "Copy of", "(old)" or "v2". Choose how much text two pages must have in common: 90%, 75% or 60%. In each group the most recently updated page comes first and is marked <strong>Newest</strong>.</td></tr>
+    <tr><th scope="row">All pages</th><td>Every page of the space with the same columns, for your own sorting.</td></tr>
+  </table>
+
+  <h2>The columns</h2>
+  <table>
+    <tr><th scope="row">Page</th><td>The title, which opens the page in a new tab. Under it: labels for what else is known (Stale, Orphaned, Duplicate, Space home) and the parent page.</td></tr>
+    <tr><th scope="row">Owner</th><td>The page's owner in Confluence. <strong>Inactive</strong> means the owner's account is no longer active: nobody is looking after the page.</td></tr>
+    <tr><th scope="row">Last updated</th><td>The date of the latest version, and how long ago that is.</td></tr>
+    <tr><th scope="row">Views</th><td>How often the page was opened since the cut-off date (today minus the period you chose). Checked for stale pages and for likely duplicates. Empty means not checked.</td></tr>
+    <tr><th scope="row">Links in</th><td>How many other pages of the space link to this page.</td></tr>
+    <tr><th scope="row">Child pages</th><td>How many pages sit directly under this page.</td></tr>
+    <tr><th scope="row">Closest match</th><td>In the duplicates view: the page it most resembles, and why.</td></tr>
+  </table>
+  <p>Click a column heading to sort by it, and again to turn the order round. The filter box narrows any view to the pages whose title, parent or owner contains what you type.</p>
+
+  <h2>Export</h2>
+  <p><strong>Export CSV</strong> saves the view you are looking at, as filtered and sorted, to a file on your computer. It opens in Excel, Numbers and Google Sheets. The file has every column the app knows: title, link, parent page, owner, whether the owner's account is active, created, last updated, last updated by, days since update, views, links in, child pages, word count, stale, orphaned, duplicate group, closest match and the share of text in common. While view counts are still being checked, the pages not yet reached have an empty Views cell; export again once the check has finished to have them all.</p>
+
+  <h2>How each result is worked out</h2>
+  <h3>Stale</h3>
+  <p>A page is stale when its latest version is older than the period you chose. Changing the period does not need a new scan.</p>
+  <h3>Views</h3>
+  <p>Cobweb asks Confluence how often each stale page, and each page with a likely duplicate, was viewed since the cut-off date. This runs in the background after the scan, a few pages at a time. If your site does not give out view counts, Cobweb says so and goes by the last update alone.</p>
+  <h3>Links in</h3>
+  <p>Cobweb reads every page of the space and collects the links to other pages of the same space: links by page title, links by web address, and Confluence's short links. A page that shows a list of pages with the <strong>Children display</strong> or <strong>Page tree</strong> macro counts as linking to every page in that list.</p>
+  <h3>Orphaned</h3>
+  <p>No links in, no child pages, not the space's home page, and stale.</p>
+  <h3>Likely duplicates</h3>
+  <p>Each page's text is cut into overlapping runs of three words. Two pages are alike when they have many of these runs in common. A run found on up to three pages counts in full: that is what a page, its copy and an older version look like. A run that more pages contain, such as a template's headings or a standard footer, counts for less the more pages have it, so pages built on one template are not reported as duplicates of each other unless the rest of their text matches too. The percentage is the share of this weighted text that two pages have in common. Pages with fewer than 15 words are too short to compare.</p>
+  <p>Titles are compared after taking away markers people add to copies and old versions: "Copy of", "(1)", "(old)", "draft", "v2" and the like. Numbers and dates that are part of a title stay, so "Sprint 12 retro" and "Sprint 13 retro" remain different pages.</p>
+  <p>All of this is arithmetic done in your browser. No AI service is used and no text leaves the page.</p>
+
+  <h2>What it does not see</h2>
+  <ul>
+    <li>Links from other spaces, from blog posts and from other sites. A page with no links in may still be linked from elsewhere.</li>
+    <li>Pages you are not allowed to see, and links from them.</li>
+    <li>Archived pages, drafts, the trash, blog posts, whiteboards and databases. Only current pages are scanned.</li>
+    <li>Whiteboards, databases and folders under a page are not counted as child pages. A Children display or Page tree list is followed through pages, not through folders.</li>
+    <li>More than 20,000 pages in one space. A larger space is scanned up to that number, and Cobweb says so.</li>
+  </ul>
+  <p class="note">The lists are suggestions. Open a page before you archive it: an old page can still be the right answer to somebody's question.</p>
+
+  <h2>Messages you may see</h2>
+  <table>
+    <tr><th scope="row">The list of spaces could not be read</th><td>Confluence did not answer. Choose <strong>Try again</strong>.</td></tr>
+    <tr><th scope="row">The scan could not finish</th><td>Confluence refused or stopped answering part way. The message under it says why. If it says Confluence did not allow this, you may not have access to the space, or a site admin still has to approve the app under Apps, Manage apps.</td></tr>
+    <tr><th scope="row">No pages found</th><td>The space has no pages that you can see.</td></tr>
+    <tr><th scope="row">Only the first 20,000 pages were scanned</th><td>The space is larger than one scan reads. Treat the Orphaned list with care: links from the pages that were not read are not counted.</td></tr>
+    <tr><th scope="row">Confluence gave no view counts for this site</th><td>The report goes by the last update alone, and the Views column is hidden.</td></tr>
+    <tr><th scope="row">Cobweb needs a licence</th><td>The trial or subscription has ended. A Confluence admin can renew it under Apps, Manage apps.</td></tr>
+  </table>
+
+  <h2>Questions</h2>
+  <h3>Can it archive or delete pages for me?</h3>
+  <p>No. Cobweb has read-only access on purpose. Use the list to archive pages in Confluence yourself, or send the CSV to the page owners.</p>
+  <h3>How long does a scan take?</h3>
+  <p>A few seconds for a few hundred pages. A space of several thousand pages can take a minute or two, and the view counts keep filling in for a few minutes after the lists appear. You can stop a scan at any time.</p>
+  <h3>Why does a colleague see different numbers?</h3>
+  <p>Each scan covers the pages that person is allowed to see. Someone without access to part of a space gets a report on the rest.</p>
+  <h3>Does it keep the results?</h3>
+  <p>No. The report lives in the browser tab. Scan again to refresh it, and export it if you want to keep it.</p>
+  <h3>What does it do with our data?</h3>
+  <p>It reads pages in your browser and keeps nothing. See <a href="privacy.html">Privacy</a> and <a href="security.html">Security</a>.</p>
+
+  <p>Something missing or wrong? <a href="support.html">Contact support</a>.</p>
+</main>
+
+<footer><div class="bar"><span>Cobweb is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

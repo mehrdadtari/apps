@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <!-- Cobweb mark: a web spun into the corner of a page. No Atlassian brand elements. -->
+  <rect width="144" height="144" rx="30" fill="#14213D"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="5" d="M30.0 30.0L118.0 30.0 M30.0 30.0L111.3 63.7 M30.0 30.0L92.2 92.2 M30.0 30.0L63.7 111.3 M30.0 30.0L30.0 118.0"/>
+    <path stroke-width="4" d="M64.0 30.0Q56.7 35.3 61.4 43.0Q52.6 45.1 54.0 54.0Q45.1 52.6 43.0 61.4Q35.3 56.7 30.0 64.0 M88.0 30.0Q75.5 39.1 83.6 52.2Q68.6 55.8 71.0 71.0Q55.8 68.6 52.2 83.6Q39.1 75.5 30.0 88.0 M112.0 30.0Q94.3 42.8 105.8 61.4Q84.5 66.4 88.0 88.0Q66.4 84.5 61.4 105.8Q42.8 94.3 30.0 112.0"/>
+  </g>
+  <circle cx="92.2" cy="92.2" r="9" fill="#FFB703"/>
+</svg>

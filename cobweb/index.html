@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cobweb: stale, orphaned and duplicate pages for Confluence</title>
+  <meta name="description" content="Cobweb scans a Confluence space and lists the stale, orphaned and duplicate pages, with owners and dates. Read-only.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Cobweb</a>
+  <nav aria-label="Site"><a href="docs.html">Documentation</a><a href="support.html">Support</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main class="wide">
+  <h1>Find the pages gathering dust</h1>
+  <p class="lead">Cobweb scans a Confluence space and lists the pages worth cleaning up: stale pages nobody updates or opens, orphaned pages nothing links to, and likely duplicates. You get the list, with owners and dates, and decide what to do with it.</p>
+  <p class="note">Coming soon to the Atlassian Marketplace.</p>
+
+  <figure>
+    <img src="img/highlight-1.png" width="1840" height="900" alt="The Stale view of a space: 70 of 107 pages have not been updated for a year. A table lists each page with its owner, last update, views, incoming links and child pages.">
+    <figcaption>Stale pages, oldest first, with owners, views and links.</figcaption>
+  </figure>
+
+  <h2>See what has gone stale</h2>
+  <p>Choose a space and a period from 3 months to 3 years. Cobweb lists every page nobody has updated since, with its owner, its age and how often it was still opened. A page that is old but read every week is a page to review. A page that is old and unread is a page to archive.</p>
+
+  <figure>
+    <img src="img/highlight-2.png" width="1840" height="900" alt="Likely duplicates in groups: two pages with the same text, and two pages with 96% of their text in common.">
+    <figcaption>Likely duplicates, grouped, with the newest page of each group marked.</figcaption>
+  </figure>
+
+  <h2>Find the copies and near copies</h2>
+  <p>Cobweb compares the text of every page and groups the ones that match: exact copies, edited copies, and titles that differ only by "Copy of", "(old)" or "v2". Text that many pages share, such as a template, counts for little, so thirty meeting notes written on one template are not reported as thirty duplicates.</p>
+
+  <figure>
+    <img src="img/highlight-3.png" width="1840" height="900" alt="The Orphaned view in dark mode, with owners whose accounts are inactive flagged.">
+    <figcaption>Orphaned pages in dark mode, with inactive owners flagged.</figcaption>
+  </figure>
+
+  <h2>Spot orphaned pages and who owns them</h2>
+  <p>Orphaned pages are stale pages that nothing in the space links to and that have no child pages: the safest to archive first. Owners whose accounts are no longer active are flagged. Every view can be sorted, filtered and exported to CSV, so the review can happen wherever your team works.</p>
+
+  <h2>Private by design</h2>
+  <p>Cobweb only reads. It cannot edit, move, archive or delete a page. It runs on Atlassian's platform and in your browser, as the person looking at it, stores nothing and sends nothing outside Atlassian. It uses no AI service. See <a href="security.html">Security</a> and <a href="privacy.html">Privacy</a>.</p>
+
+  <p><a href="docs.html">Read the documentation</a></p>
+</main>
+
+<footer><div class="bar"><span>Cobweb is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

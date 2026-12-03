@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cobweb security</title>
+  <meta name="description" content="How Cobweb is built and maintained: read-only, no servers, no stored data, and how to report a vulnerability.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Cobweb</a>
+  <nav aria-label="Site"><a href="docs.html">Documentation</a><a href="support.html">Support</a><a href="security.html" aria-current="page">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+  <h1>Security</h1>
+  <p class="lead">Cobweb is built so that there is as little to protect as possible: it has no servers of its own, keeps no data and cannot change anything.</p>
+
+  <h2>How it is built</h2>
+  <table>
+    <tr><th scope="row">Where it runs</th><td>On Atlassian Forge, as a page inside Confluence, and in the user's browser.</td></tr>
+    <tr><th scope="row">Outside connections</th><td>None. The app declares no outside hosts, and Atlassian's platform blocks any it has not declared. No AI service is used.</td></tr>
+    <tr><th scope="row">Access to Confluence</th><td>Four read-only permissions: <code>read:space:confluence</code> (list spaces), <code>read:page:confluence</code> (read the pages of the scanned space), <code>read:user:confluence</code> (names of page owners) and <code>read:analytics.content:confluence</code> (view counts). No permission to write.</td></tr>
+    <tr><th scope="row">Whose permissions</th><td>Every request is made as the person using the app. It cannot see anything that person cannot.</td></tr>
+    <tr><th scope="row">Data stored</th><td>None. The report lives in the browser tab and is gone when the tab is closed.</td></tr>
+    <tr><th scope="row">Exports</th><td>The CSV file is made in the browser and saved by the browser to the user's own computer. Cells that a spreadsheet would run as a formula are disarmed.</td></tr>
+    <tr><th scope="row">Logs and analytics</th><td>None.</td></tr>
+    <tr><th scope="row">Secrets</th><td>The app holds no passwords, tokens or keys.</td></tr>
+  </table>
+
+  <h2>How it is maintained</h2>
+  <ul>
+    <li>The code that reads pages, counts links and compares text is covered by automated tests that run before every release.</li>
+    <li>Third-party libraries are checked for known vulnerabilities with an automated scan before every release, and updated when a fix is published.</li>
+    <li>Text from Confluence, such as page titles and names, is shown as text and never turned into page code.</li>
+    <li>Security fixes follow the time limits in Atlassian's Security Bug Fix Policy for Marketplace apps.</li>
+  </ul>
+
+  <h2>Report a vulnerability</h2>
+  <p>Write to <a href="mailto:security@mehrdadsalimitari.com">security@mehrdadsalimitari.com</a> with what you found and how to reproduce it. We confirm receipt within two working days and keep you informed until it is fixed. Please give us the chance to fix a problem before making it public.</p>
+  <p>If a security problem ever affects customers, we will tell them and Atlassian promptly.</p>
+</main>
+
+<footer><div class="bar"><span>Cobweb is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>
