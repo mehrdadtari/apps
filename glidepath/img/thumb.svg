@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Glidepath thumbnail for Jira's "Add a gadget" list. Jira paints it as a
+       background in a box about twice as wide as it is tall. This outer element
+       has no size of its own, so it fills whatever box it is given; the mark
+       inside keeps its shape and stays centred. No Atlassian brand elements. -->
+  <rect width="100%" height="100%" fill="#14213D"/>
+  <svg viewBox="0 0 144 144" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+    <g fill="#FFFFFF">
+      <rect x="24" y="86" width="15" height="24" rx="3"/>
+      <rect x="44" y="62" width="15" height="48" rx="3"/>
+      <rect x="64" y="38" width="15" height="72" rx="3"/>
+      <rect x="84" y="56" width="15" height="54" rx="3"/>
+    </g>
+    <rect x="108" y="88" width="15" height="22" rx="3" fill="#6C7FA8"/>
+    <rect x="101.5" y="26" width="4" height="92" rx="2" fill="#FFB703"/>
+    <path d="M105.5 26h17.5l-5.5 7.5 5.5 7.5h-17.5z" fill="#FFB703"/>
+  </svg>
+</svg>
