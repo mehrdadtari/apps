@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glidepath: delivery date forecasts for Jira</title>
+  <meta name="description" content="Glidepath is a Jira dashboard gadget that forecasts when a release, epic or project will be done, from your team's real pace.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Glidepath</a>
+  <nav aria-label="Site"><a href="docs.html">Documentation</a><a href="support.html">Support</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main class="wide">
+  <h1>When will it be done?</h1>
+  <p class="lead">Glidepath is a Jira dashboard gadget that forecasts when a release, an epic or a whole project will be finished. It gives a date range with odds, worked out from how fast your team really finished work in recent weeks.</p>
+  <p class="note">Coming soon to the Atlassian Marketplace.</p>
+
+  <figure>
+    <img src="img/highlight-1.png" width="1840" height="900" alt="The Glidepath gadget showing 42 of 130 items left and an 85% likely finish date, above a chart of simulated finish dates.">
+    <figcaption>Items left, the date the work is 85% likely to be done by, and where the simulations finish.</figcaption>
+  </figure>
+
+  <h2>A finish date you can defend</h2>
+  <p>Point the gadget at any Jira search. Glidepath counts what is left, looks at how many items your team finished in each recent week, and replays those weeks in random order 10,000 times. You get the date the work is 85% likely to be done by, with the 50% and 95% dates beside it. It needs no estimates, story points or sprints.</p>
+
+  <figure>
+    <img src="img/highlight-2.png" width="1840" height="900" alt="The gadget showing a target date rated at risk, with weekly charts of items finished and items added.">
+    <figcaption>A target date with its chance of success, and the history the forecast is built from.</figcaption>
+  </figure>
+
+  <h2>Know the odds of hitting your target</h2>
+  <p>Set a target date and Glidepath tells you the chance of making it: on track, at risk or unlikely. If new work keeps arriving, switch on the allowance for it and the forecast includes scope growing at the rate it grew before.</p>
+
+  <figure>
+    <img src="img/highlight-3.png" width="1840" height="900" alt="The settings form beside a forecast that looks back to a past date.">
+    <figcaption>The settings, and a forecast looking back to a past date.</figcaption>
+  </figure>
+
+  <h2>Check it against your own history</h2>
+  <p>Look back to any past date and see the forecast Glidepath would have made that day. Compare it with what actually happened before you rely on it for a commitment.</p>
+
+  <h2>Private by design</h2>
+  <p>Glidepath runs entirely on Atlassian's platform and in your browser. It asks Jira for counts of work items, as the person viewing the dashboard, and never reads their contents. It stores nothing and sends nothing outside Atlassian. See <a href="security.html">Security</a> and <a href="privacy.html">Privacy</a>.</p>
+
+  <p><a href="docs.html">Read the documentation</a></p>
+</main>
+
+<footer><div class="bar"><span>Glidepath is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

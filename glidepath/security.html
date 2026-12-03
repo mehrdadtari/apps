@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glidepath security</title>
+  <meta name="description" content="How Glidepath is built, what it can access, and how to report a vulnerability.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Glidepath</a>
+  <nav aria-label="Site"><a href="docs.html">Documentation</a><a href="support.html">Support</a><a href="security.html" aria-current="page">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+  <h1>Security</h1>
+  <p class="lead">Glidepath is built so that there is as little to protect as possible: it has no servers of its own and keeps no data.</p>
+
+  <h2>How it is built</h2>
+  <table>
+    <tr><th scope="row">Where it runs</th><td>On Atlassian Forge, as a page inside a Jira dashboard gadget, and in the viewer's browser. Atlassian's checker marks it as eligible for the "Runs on Atlassian" programme.</td></tr>
+    <tr><th scope="row">Outside connections</th><td>None. The app declares no outside hosts, and Atlassian's platform blocks any it has not declared.</td></tr>
+    <tr><th scope="row">Access to Jira</th><td>One read-only permission, <code>read:jira-work</code>. It is used to count work items for the searches in the gadget's settings and to list projects in the settings form.</td></tr>
+    <tr><th scope="row">Whose permissions</th><td>Every request is made as the person viewing the dashboard. The app cannot see anything that person cannot.</td></tr>
+    <tr><th scope="row">Data stored</th><td>None by the app. The gadget's settings are saved by Jira with the dashboard.</td></tr>
+    <tr><th scope="row">Logs and analytics</th><td>None.</td></tr>
+    <tr><th scope="row">Secrets</th><td>The app holds no passwords, tokens or keys.</td></tr>
+  </table>
+
+  <h2>How it is maintained</h2>
+  <ul>
+    <li>The code that makes the forecast is covered by automated tests that run before every release.</li>
+    <li>Third-party libraries are checked for known vulnerabilities with an automated scan before every release, and updated when a fix is published.</li>
+    <li>Text you enter is never turned into page code. Searches are passed to Jira, which validates them.</li>
+    <li>Security fixes follow the time limits in Atlassian's Security Bug Fix Policy for Marketplace apps.</li>
+  </ul>
+
+  <h2>Report a vulnerability</h2>
+  <p>Write to <a href="mailto:security@mehrdadsalimitari.com">security@mehrdadsalimitari.com</a> with what you found and how to reproduce it. We confirm receipt within two working days and keep you informed until it is fixed. Please give us the chance to fix a problem before making it public.</p>
+  <p>If a security problem ever affects customers, we will tell them and Atlassian promptly.</p>
+</main>
+
+<footer><div class="bar"><span>Glidepath is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glidepath documentation</title>
+  <meta name="description" content="How to add Glidepath to a Jira dashboard, what each setting does, and how the forecast is made.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Glidepath</a>
+  <nav aria-label="Site"><a href="docs.html" aria-current="page">Documentation</a><a href="support.html">Support</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+  <h1>Documentation</h1>
+  <p class="lead">Glidepath is a gadget for Jira dashboards. It forecasts when a set of work will be finished.</p>
+
+  <h2>Add it to a dashboard</h2>
+  <ol>
+    <li>A Jira admin installs Glidepath from the Atlassian Marketplace.</li>
+    <li>In Jira, open <strong>Dashboards</strong> and open the dashboard you want, or create one.</li>
+    <li>Choose <strong>Edit</strong>, then <strong>Add gadget</strong>.</li>
+    <li>Search for <strong>Glidepath</strong> and choose <strong>Add</strong>.</li>
+    <li>Fill in the settings (below) and choose <strong>Save</strong>.</li>
+  </ol>
+  <p>To change the settings later, put the dashboard in edit mode, open the gadget's menu (the three dots at its top right) and choose <strong>Configure</strong>. You can add the gadget as many times as you like, each with its own settings.</p>
+
+  <h2>Settings</h2>
+  <table>
+    <tr><th scope="row">Name</th><td>A heading shown at the top of the gadget, such as "Release 2.0". Optional.</td></tr>
+    <tr><th scope="row">Work to forecast</th><td>Any Jira search (JQL). The forecast is for the items in it that are not done. Pick a whole project from the list, or write your own. Examples: <code>fixVersion = "2.0"</code> for a release, <code>parent = SHOP-12</code> for an epic, <code>project = SHOP AND labels = checkout</code> for a label.</td></tr>
+    <tr><th scope="row">Learn the pace from</th><td><strong>The same work</strong> uses how fast items in that search were finished. <strong>Another search</strong> lets you learn from something else, for example everything the team finishes (<code>project = SHOP</code>). Use this when the work is new and has little history of its own.</td></tr>
+    <tr><th scope="row">History to use</th><td>The last 8, 12 or 26 complete weeks. Shorter follows recent changes in the team more closely. Longer smooths out unusual weeks.</td></tr>
+    <tr><th scope="row">Target date</th><td>Optional. The gadget shows the chance of finishing by the end of that day.</td></tr>
+    <tr><th scope="row">Allow for new work being added</th><td>When on, the forecast assumes new items keep joining the work at the rate they did in the history weeks.</td></tr>
+    <tr><th scope="row">Look back to a past date</th><td>Optional. Shows the forecast as it would have stood at the end of that day, so you can compare it with what happened. Leave empty for a live forecast.</td></tr>
+  </table>
+  <p>When you save, Glidepath runs the searches once. If Jira reports a mistake in a search, its message appears under the field.</p>
+
+  <h2>Reading the gadget</h2>
+  <ul>
+    <li><strong>Items left</strong>: how many items in the search are not done, out of the total, with a bar showing progress.</li>
+    <li><strong>85% likely to be done by</strong>: in 85 of every 100 simulations, the work was finished on or before this date. The line below gives the 50% date (as likely to be later as earlier) and the 95% date.</li>
+    <li><strong>Target</strong>: with a target date, a label gives the chance of making it. On track means 85% or more, at risk 50% to 85%, unlikely below 50%.</li>
+    <li><strong>When the simulations finish</strong>: one bar per week. A tall bar means many simulations ended that week. Bars up to the 85% line are darker. Point at a bar, or focus the chart and use the arrow keys, to read it.</li>
+    <li><strong>Finished per week</strong>: the history the forecast is built from. With the new-work option on, a second row shows items added per week on the same scale.</li>
+    <li><strong>Numbers</strong>: the same information as a table.</li>
+  </ul>
+
+  <h2>How the forecast is made</h2>
+  <ol>
+    <li>Glidepath asks Jira how many items match your search and are not done. An item counts as done when its status is in Jira's Done category.</li>
+    <li>It asks how many matching items became done in each of the last complete weeks. Weeks run Monday to Sunday in your time zone. The week in progress is left out.</li>
+    <li>It runs 10,000 simulations. Each one fills the coming weeks by copying past weeks picked at random, and stops when the remaining items run out.</li>
+    <li>It reports the dates by which 50%, 85% and 95% of the simulations had finished.</li>
+  </ol>
+  <p>The same numbers always give the same forecast, so the dates do not jump when the page reloads. They change when the counts in Jira change. The simulation looks five years ahead.</p>
+  <p class="note">A forecast describes what happens if the future resembles the weeks it learned from. It cannot know about a holiday shutdown, a team that doubles, or work that is much larger than usual. Use the look-back setting to see how well it has done on your own data.</p>
+
+  <h2>Messages you may see</h2>
+  <table>
+    <tr><th scope="row">No forecast yet</th><td>Nothing matching the pace search was finished in the history weeks, so there is no pace to learn from. Point the pace at another search, or use a longer history.</td></tr>
+    <tr><th scope="row">No end in sight</th><td>With the new-work option on, items arrive as fast as they are finished. The gadget shows both rates.</td></tr>
+    <tr><th scope="row">More than five years away</th><td>At the recent pace the work would take longer than the five years the simulation covers.</td></tr>
+    <tr><th scope="row">Jira could not run this search</th><td>The search has a mistake or refers to something you cannot see. Jira's own message is shown. Fix the search in the settings.</td></tr>
+    <tr><th scope="row">All done</th><td>Every item in the search is finished.</td></tr>
+  </table>
+
+  <h2>Questions</h2>
+  <h3>Does it need estimates or story points?</h3>
+  <p>No. It counts items. This works best when the items are of broadly similar size, or when there are enough of them for sizes to average out.</p>
+  <h3>Does it work with every kind of project?</h3>
+  <p>Yes: software, business and service projects, team-managed and company-managed, because it relies only on Jira's status categories.</p>
+  <h3>Why does a colleague see different numbers?</h3>
+  <p>The gadget counts what the person viewing is allowed to see. Someone without access to part of the work sees a forecast for the part they can see.</p>
+  <h3>What does it do with our data?</h3>
+  <p>It reads counts, in your browser, and keeps nothing. See <a href="privacy.html">Privacy</a> and <a href="security.html">Security</a>.</p>
+
+  <p>Something missing or wrong? <a href="support.html">Contact support</a>.</p>
+</main>
+
+<footer><div class="bar"><span>Glidepath is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>
