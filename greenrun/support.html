@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenrun support</title>
+  <meta name="description" content="How to get help with Greenrun, test management for Jira.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Greenrun</a>
+  <nav aria-label="Site"><a href="docs.html">Documentation</a><a href="support.html" aria-current="page">Support</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+  <h1>Support</h1>
+  <p class="lead">Write to <a href="mailto:support@mehrdadsalimitari.com">support@mehrdadsalimitari.com</a>. We answer within two working days, Monday to Friday.</p>
+
+  <h2>Before you write</h2>
+  <p>The <a href="docs.html">documentation</a> explains setup, every screen and every limit. The most common questions:</p>
+  <ul>
+    <li><strong>The Tests page asks to be set up</strong>: a project admin chooses the issue types for tests and runs once. If the project has no Test and Test Run types, a Jira admin can add them with one button, or a project admin adds them in a team-managed project's settings.</li>
+    <li><strong>A result could not be saved</strong>: saving a result writes to the test's issue, so the person running it needs permission to edit issues in the project.</li>
+    <li><strong>CI uploads are refused</strong>: check the key, the project and the run in the address, and that the body is JUnit XML or Cucumber JSON with at most 500 results. A project admin can create a new key under Settings.</li>
+    <li><strong>A case did not match a test</strong>: give the test the case's automation key (class.name for JUnit), or name the test's issue key in a JUnit property or a Cucumber tag.</li>
+    <li><strong>Moving from another tool</strong>: export your tests there as CSV or Excel and use Import; the columns of Xray, Zephyr and TestRail exports are recognised.</li>
+  </ul>
+
+  <h2>What to include</h2>
+  <ul>
+    <li>What you expected and what you got.</li>
+    <li>Where you were (the Tests page, a run, the runner, an issue) and what you pressed.</li>
+    <li>A screenshot with anything private hidden.</li>
+  </ul>
+  <p>Please do not send confidential Jira content. We never need the contents of your tests to help.</p>
+
+  <h2>Billing and licences</h2>
+  <p>Greenrun is sold and billed by Atlassian. For invoices, refunds, renewals and changes to your user count, contact Atlassian through your site's billing page. For anything about how the app behaves under a trial or licence, write to us.</p>
+
+  <h2>Security problems</h2>
+  <p>To report a vulnerability, see <a href="security.html">Security</a>.</p>
+</main>
+
+<footer><div class="bar"><span>Greenrun is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

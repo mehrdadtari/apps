@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenrun documentation</title>
+  <meta name="description" content="How to set up and use Greenrun, test management for Jira: tests, runs, the runner, coverage, import and CI results.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Greenrun</a>
+  <nav aria-label="Site"><a href="docs.html" aria-current="page">Documentation</a><a href="support.html">Support</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+  <h1>Documentation</h1>
+  <p class="lead">Greenrun is test management that lives in Jira. This page covers setting it up, writing and running tests, coverage, importing and CI.</p>
+
+  <h2>Set up a project</h2>
+  <p>Open the project, choose <strong>Tests</strong> in its sidebar, and a project admin chooses the issue types once:</p>
+  <ul>
+    <li><strong>Tests are</strong> an issue type for test cases, usually one named Test.</li>
+    <li><strong>Test runs are</strong> an issue type for runs, usually Test Run.</li>
+    <li><strong>Bugs are</strong> the type for bugs filed from failed steps.</li>
+    <li><strong>Tests are linked to requirements with</strong> a link type, normally "Test" (tests / is tested by).</li>
+  </ul>
+  <p>If the project has no Test and Test Run types, a Jira admin can add them with one button (company-managed projects). In a team-managed project, a project admin adds them under Project settings, Issue types. The link type "Test" is added for you when a Jira admin saves the settings; otherwise "Relates" is used.</p>
+
+  <h2>Write tests</h2>
+  <p>On the <strong>Tests</strong> tab, choose <strong>New test</strong>, give it a summary and a folder, and write its steps: an action, test data and the expected result for each, plus a precondition. <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Enter</kbd> adds a step below. Folders are paths such as Checkout/Payments; choosing a folder shows the tests in it and below it.</p>
+  <p>A test linked to a story can draft its steps from the story's acceptance criteria: bullet lists, "When X, Y" sentences and Given / When / Then lines are turned into steps. On any story, the <strong>Tests</strong> panel beside its fields lists the tests covering it and has <strong>Write a test for this</strong>.</p>
+
+  <h2>Run tests</h2>
+  <p>A run is a round of testing, for example the regression of a release. On the <strong>Runs</strong> tab, choose <strong>New run</strong> and fill it with the tests in a folder, the failed and blocked tests of an earlier run, the tests covering a version's stories, or every test. Choose testers for its tests, then press <strong>Run</strong>.</p>
+  <p>In the runner, mark each step with <kbd>P</kbd> (pass), <kbd>F</kbd> (fail), <kbd>B</kbd> (blocked) or <kbd>S</kbd> (skip); the test's result follows from its steps, or can be chosen by hand. Write what happened under a failed step, then <strong>Create a bug from this step</strong>: the bug gets the steps to reproduce, the expected and actual results, the environment and the version, and links to the test, the run and the story. <strong>Save and next</strong> (<kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Enter</kbd>) moves to the next test not run yet.</p>
+  <p>Several people can run tests of the same run at once: each result is stored on its own test.</p>
+
+  <h2>Coverage and reports</h2>
+  <p>The <strong>Coverage</strong> tab lists every story in a version (everything except tests, runs and bugs), the tests linked to it and their latest results or their results in one run. A story is passing when all its tests passed, failing when any failed, and uncovered when it has no test. Save it as a PDF, or as Excel with a traceability sheet. A run's page has its own PDF and Excel reports.</p>
+
+  <h2>Import tests</h2>
+  <p>Export your tests as CSV or Excel from Xray, Zephyr (Scale, Squad or Essential), TestRail or a spreadsheet, and choose the file on the <strong>Import</strong> tab. Greenrun recognises the columns by their titles; check or change them, look at the preview, and import. Rows with the same test ID (or, without one, rows below a summary) become the steps of one test. Issue keys in a requirements column become links to those stories. The file is read in your browser.</p>
+
+  <h2 id="ci">Results from CI</h2>
+  <p>On a run's page, <strong>Upload CI results</strong> takes a JUnit XML file (written by JUnit, pytest, Jest, Cypress, Playwright, Go, .NET and most CI tools) or Cucumber JSON. Each case is matched to the test whose automation key equals the case's name (for JUnit, <code>class.name</code>; for Cucumber, <code>Feature: Scenario</code>) or to the test it names by issue key: a JUnit property <code>test_key</code>, a Cucumber tag such as <code>@SHOP-201</code>, or a key of the same project in the case's own name, such as <code>SHOP-201 refunds to card</code>. Cases with no test can become new automated tests.</p>
+  <p>To send results straight from a pipeline, a project admin creates a CI key under <strong>Settings</strong>, where the address and an example are shown:</p>
+  <p><code>curl -X POST "&lt;address&gt;?project=SHOP&amp;run=SHOP-123" -H "X-Greenrun-Key: &lt;key&gt;" -H "Content-Type: application/xml" --data-binary @junit.xml</code></p>
+  <p>Instead of <code>run=</code>, send <code>newRun=Nightly+build+42</code> and optionally <code>version=2.5</code> and <code>env=</code> to start a new run. Up to 500 results per upload. The address answers only with fixed messages: accepted, or refused with the reason (bad request, wrong key, run not found).</p>
+
+  <h2>Searching with JQL</h2>
+  <table>
+    <tr><th>Search</th><th>Finds</th></tr>
+    <tr><td><code>greenrunResult = FAIL</code></td><td>Tests whose latest result failed (also PASS, BLOCKED, SKIP; <code>greenrunResult IS EMPTY</code> for never run)</td></tr>
+    <tr><td><code>greenrunRuns = SHOP-302</code></td><td>Tests with a result in that run</td></tr>
+    <tr><td><code>greenrunFolder = "Checkout"</code></td><td>Tests in that folder and its subfolders</td></tr>
+    <tr><td><code>greenrunAutomation = "shop.api.OrderTest.createsOrder"</code></td><td>The test with that automation key</td></tr>
+    <tr><td><code>greenrunProgress &lt; 100 AND greenrunRunState = open</code></td><td>Open runs not finished yet</td></tr>
+  </table>
+
+  <h2>Where your data is</h2>
+  <p>Tests and runs are issues in your project. A test's steps and results and a run's list of tests are stored on those issues as Jira entity properties; the project's settings are a project property. Nothing is stored or sent outside Atlassian. If you uninstall the app, the issues stay in your Jira.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>A test can hold up to 200 steps, and a run up to 1,000 tests (Jira keeps up to 32 KB per item).</li>
+    <li>A test keeps its results in its 40 most recent runs.</li>
+    <li>The Tests tab shows up to 3,000 tests at once; use folders and search for more.</li>
+    <li>Evidence files are attached to the test or bug in Jira itself.</li>
+  </ul>
+
+  <p>Questions: <a href="support.html">Support</a>.</p>
+</main>
+
+<footer><div class="bar"><span>Greenrun is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

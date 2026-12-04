@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenrun security</title>
+  <meta name="description" content="How Greenrun is built and maintained: no servers of its own, everything kept in your Jira, nothing sent outside Atlassian.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Greenrun</a>
+  <nav aria-label="Site"><a href="docs.html">Documentation</a><a href="support.html">Support</a><a href="security.html" aria-current="page">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+  <h1>Security</h1>
+  <p class="lead">Greenrun keeps everything in your Jira and runs only on Atlassian's platform: it has no servers of its own and sends nothing outside Atlassian.</p>
+
+  <h2>How it is built</h2>
+  <table>
+    <tr><th scope="row">Where it runs</th><td>On Atlassian Forge: pages inside Jira that run in the user's browser, and two small functions on Atlassian's platform (one gives the CI address, the other receives CI results).</td></tr>
+    <tr><th scope="row">Outside connections</th><td>None. The app declares no outside hosts, and Atlassian's platform blocks any it has not declared. No AI service is used.</td></tr>
+    <tr><th scope="row">Where data is kept</th><td>In your Jira only: tests and runs are issues, and steps, results and run contents are entity properties on them. Settings and the CI key's fingerprint are project properties.</td></tr>
+    <tr><th scope="row">Whose permissions</th><td>Everything done in the app is done as the person using it, with their Jira permissions. Only CI uploads act as the app, and only after checking the project's CI key.</td></tr>
+    <tr><th scope="row">Access to Jira</th><td><code>read:jira-work</code> and <code>write:jira-work</code> (tests, runs, bugs, links and their properties), <code>read:jira-user</code> (names of testers), <code>write:project.property:jira</code> (the project's Greenrun settings and the CI key's fingerprint), and <code>manage:jira-configuration</code>, used only when a Jira admin asks setup to add the Test and Test Run issue types and the Test link type.</td></tr>
+    <tr><th scope="row">CI address</th><td>A Forge web trigger that answers only with fixed messages, so nothing can be read out of Jira through it. Requests need the project's key, which is compared in constant time with a SHA-256 fingerprint; the key itself is shown once to the admin who creates it and never stored.</td></tr>
+    <tr><th scope="row">Content</th><td>Test texts are stored and shown as plain text, never run as code. Imported files and CI results are read as data, with size limits. Values in Jira searches are quoted and escaped.</td></tr>
+    <tr><th scope="row">Logs and analytics</th><td>No analytics. A failed CI upload writes one fixed line and an error code to Atlassian's logs, without content.</td></tr>
+  </table>
+
+  <h2>How it is maintained</h2>
+  <ul>
+    <li>The code that stores tests and results, reads imports and CI files, and talks to Jira is covered by automated tests, run before every release.</li>
+    <li>Third-party libraries are checked for known vulnerabilities with an automated scan before every release, and updated when a fix is published.</li>
+    <li>Security fixes follow the time limits in Atlassian's Security Bug Fix Policy for Marketplace apps.</li>
+  </ul>
+
+  <h2>Report a vulnerability</h2>
+  <p>Write to <a href="mailto:security@mehrdadsalimitari.com">security@mehrdadsalimitari.com</a> with what you found and how to reproduce it. We confirm receipt within two working days and keep you informed until it is fixed. Please give us the chance to fix a problem before making it public.</p>
+  <p>If a security problem ever affects customers, we will tell them and Atlassian promptly.</p>
+</main>
+
+<footer><div class="bar"><span>Greenrun is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

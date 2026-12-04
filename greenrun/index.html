@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenrun: test management for Jira that runs on Atlassian</title>
+  <meta name="description" content="Greenrun keeps test cases, test runs and results in Jira: run tests step by step, file bugs from failed steps, see coverage and take in CI results, at a fifth of the usual price.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Greenrun</a>
+  <nav aria-label="Site"><a href="docs.html">Documentation</a><a href="support.html">Support</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main class="wide">
+  <h1>Test management inside Jira</h1>
+  <p class="lead">Greenrun keeps your test cases, test runs and results in Jira itself. Run tests step by step, file bugs from failed steps, see what each release has covered and take in results from CI, for a fifth of what the usual test tools charge.</p>
+  <p class="note">Coming soon to the Atlassian Marketplace.</p>
+
+  <figure>
+    <img src="img/highlight-1.png" width="1840" height="900" alt="The runner on a regression run: three steps, the second marked as failed with what happened written below it, and the bug filed from it listed under Defects.">
+    <figcaption>Run a test step by step; a failed step becomes a bug with the steps to reproduce.</figcaption>
+  </figure>
+
+  <h2>Run tests step by step</h2>
+  <p>Each test has steps with an action, test data and an expected result. In a run, mark each step passed, failed, blocked or skipped with one key, write down what happened, and move to the next test. A failed step becomes a bug with the steps to reproduce, the expected and actual results and the environment, linked to the test, the run and the story it covers.</p>
+
+  <figure>
+    <img src="img/highlight-2.png" width="1840" height="900" alt="Coverage of release 2.5: eight stories, each with its tests and their results; two are failing, one blocked, one without a test.">
+    <figcaption>Coverage for a release, with a PDF report and an Excel traceability sheet.</figcaption>
+  </figure>
+
+  <h2>Know what is covered before you release</h2>
+  <p>For each story in a version, Greenrun shows the tests linked to it and their latest results, or their results in one run: passing, failing, blocked, not run, or no tests at all. One click writes a test for an uncovered story, with steps drafted from its acceptance criteria. Reports of runs and coverage save as PDF or Excel.</p>
+
+  <figure>
+    <img src="img/highlight-3.png" width="1840" height="900" alt="The import screen with an Xray export: each field matched to a column of the file, and 15 tests with 53 steps ready to import.">
+    <figcaption>Bring your tests over from Xray, Zephyr or TestRail.</figcaption>
+  </figure>
+
+  <h2>Switch in minutes</h2>
+  <p>Export your tests from Xray, Zephyr (Scale, Squad or Essential) or TestRail as CSV or Excel, and import the file: Greenrun recognises the columns, joins the rows of each test with its steps and links the tests to your stories. Automated tests report through JUnit XML or Cucumber JSON, uploaded by hand or sent straight from your CI pipeline.</p>
+
+  <h2>Everything stays in your Jira</h2>
+  <p>Tests and runs are ordinary Jira issues; their steps and results are stored on those issues. They follow your Jira permissions, show up in JQL, boards and dashboards, and stay in your Jira if you ever stop using the app. Greenrun runs on Atlassian's Forge platform with no servers of its own and sends nothing outside Atlassian. See <a href="security.html">Security</a> and <a href="privacy.html">Privacy</a>.</p>
+
+  <h2>Price</h2>
+  <p>Free for up to 10 users. Above that, $1.50 per user per month for the first 100 users, falling for bigger teams: a 100-user team pays $135 a month, a 1,000-user team $660.</p>
+
+  <p><a href="docs.html">Read the documentation</a></p>
+</main>
+
+<footer><div class="bar"><span>Greenrun is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>
