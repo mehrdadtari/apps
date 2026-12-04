@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <!-- Handout mark: two pages being handed out. No Atlassian brand elements. -->
+  <rect width="144" height="144" rx="30" fill="#0E5E5A"/>
+  <g transform="rotate(-9 72 72)">
+    <path d="M30 36H92L92 36V114H30Z" fill="#D7ECE9" stroke-linejoin="round"/>
+    <path d="M92 36V36H92Z" fill="#FF8A5B"/>
+    
+  </g>
+  <g transform="rotate(7 72 72)">
+    <path d="M50 30H96L114 48V112H50Z" fill="#FFFFFF" stroke-linejoin="round"/>
+    <path d="M96 30V48H114Z" fill="#FF8A5B"/>
+    <path d="M62 57.0H102.0" stroke="#0E5E5A" stroke-width="4.0" stroke-linecap="round"/><path d="M62 72.3H102.0" stroke="#0E5E5A" stroke-width="4.0" stroke-linecap="round"/><path d="M62 87.7H102.0" stroke="#0E5E5A" stroke-width="4.0" stroke-linecap="round"/><path d="M62 103.0H85.2" stroke="#0E5E5A" stroke-width="4.0" stroke-linecap="round"/>
+  </g>
+</svg>

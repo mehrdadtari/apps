@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handout security</title>
+  <meta name="description" content="How Handout is built and maintained: no servers, no stored data, read-only access to Jira.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Handout</a>
+  <nav aria-label="Site"><a href="docs.html">Documentation</a><a href="support.html">Support</a><a href="security.html" aria-current="page">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+  <h1>Security</h1>
+  <p class="lead">Handout is built so that there is as little to protect as possible: it has no servers of its own, keeps no data and cannot change anything.</p>
+
+  <h2>How it is built</h2>
+  <table>
+    <tr><th scope="row">Where it runs</th><td>On Atlassian Forge, as a page inside Jira, and in the user's browser.</td></tr>
+    <tr><th scope="row">Outside connections</th><td>None. The app declares no outside hosts, and Atlassian's platform blocks any it has not declared. No AI service is used.</td></tr>
+    <tr><th scope="row">Access to Jira</th><td>One read-only permission, <code>read:jira-work</code>: fields, searches, issues, comments, work logs, starred filters and attachments. No permission to write.</td></tr>
+    <tr><th scope="row">Whose permissions</th><td>Every request is made as the person using the app. It cannot see anything that person cannot.</td></tr>
+    <tr><th scope="row">Data stored</th><td>None. The file is built in the browser tab and saved by the browser on the user's own computer. The browser remembers the user's last choices of file type, layout and fields, and nothing from the issues.</td></tr>
+    <tr><th scope="row">Content in files</th><td>Rich text is converted to the document's own paragraphs and tables, never run as code. Links are kept only when they are web or email addresses. In spreadsheets, text is always stored as text, never as a formula.</td></tr>
+    <tr><th scope="row">Logs and analytics</th><td>None.</td></tr>
+    <tr><th scope="row">Secrets</th><td>The app holds no passwords, tokens or keys.</td></tr>
+  </table>
+
+  <h2>How it is maintained</h2>
+  <ul>
+    <li>The code that reads issues and writes the files is covered by automated tests that make real PDF, Word and Excel files and check their contents, before every release.</li>
+    <li>Third-party libraries are checked for known vulnerabilities with an automated scan before every release, and updated when a fix is published.</li>
+    <li>The app runs under Forge's content security policy without exceptions: no inline code and no <code>eval</code>.</li>
+    <li>Security fixes follow the time limits in Atlassian's Security Bug Fix Policy for Marketplace apps.</li>
+  </ul>
+
+  <h2>Report a vulnerability</h2>
+  <p>Write to <a href="mailto:security@mehrdadsalimitari.com">security@mehrdadsalimitari.com</a> with what you found and how to reproduce it. We confirm receipt within two working days and keep you informed until it is fixed. Please give us the chance to fix a problem before making it public.</p>
+  <p>If a security problem ever affects customers, we will tell them and Atlassian promptly.</p>
+</main>
+
+<footer><div class="bar"><span>Handout is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

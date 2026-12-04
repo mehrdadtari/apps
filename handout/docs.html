@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handout documentation</title>
+  <meta name="description" content="How to export Jira issues to PDF, Word and Excel with Handout, what goes into each file, and its limits.">
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html"><img src="img/logo.svg" alt="">Handout</a>
+  <nav aria-label="Site"><a href="docs.html" aria-current="page">Documentation</a><a href="support.html">Support</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+  <h1>Documentation</h1>
+  <p class="lead">Everything Handout does, where to find it, and what to expect from each kind of file.</p>
+
+  <h2>Where to find it</h2>
+  <ul>
+    <li><strong>One issue</strong>: open the issue, then the ••• menu at its top right, then Export with Handout.</li>
+    <li><strong>A search</strong>: on Jira's search page (Filters, or a search of your own), open Apps at the top right and choose Export with Handout. It exports the search as it stands. To export only some issues, narrow the search, for example <code>key in (PLAT-1, PLAT-2)</code>.</li>
+    <li><strong>Any search, from anywhere</strong>: Apps in the sidebar, then Handout. Type a search in JQL or pick one of your starred filters.</li>
+  </ul>
+  <p>Only a Jira admin can install the app. After that, everyone who can see issues can export them.</p>
+
+  <h2>Exporting</h2>
+  <ol>
+    <li>Check which issues will go in. For a search, Handout shows how many it finds and the first few. A search can be changed in the box; Jira checks it and explains any mistake.</li>
+    <li>Choose the file: PDF, Word or Excel.</li>
+    <li>For several issues in a PDF or Word file, choose the layout: each issue in full, or a table with a row per issue.</li>
+    <li>Choose the fields: the usual ones, every field that has a value, or fields one by one (in the order you tick them).</li>
+    <li>Choose what to include (for issues in full), or the extra sheets (for Excel), and the paper size.</li>
+    <li>Press Download. Handout reads the issues, builds the file and your browser saves it with your other downloads. You can stop at any time; nothing is saved then.</li>
+  </ol>
+  <p>Your choices are remembered in your browser for the next export.</p>
+
+  <h2>What goes into each file</h2>
+  <h3>Each issue in full (PDF and Word)</h3>
+  <ul>
+    <li>The key and summary, the type and status, and a grid of the chosen fields.</li>
+    <li>The description and environment, as Jira shows them: headings, bold and italic, links, lists, check lists, tables, code, quotes, panels, mentions, dates and status lozenges.</li>
+    <li>Pictures pasted into the description or comments, where they were placed, and other pictures attached to the issue after the list of attachments.</li>
+    <li>Sub-tasks and linked issues, each with its status; the list of attachments with sizes and dates; comments, oldest first, with internal notes of service projects marked; the work log with its total.</li>
+    <li>With several issues: a contents page with page numbers and PDF bookmarks, and each issue on a new page (or one after another, if you prefer).</li>
+  </ul>
+  <h3>A table (PDF and Word)</h3>
+  <p>One row per issue on landscape pages, the header repeated on every page, keys linking back to Jira.</p>
+  <h3>Excel</h3>
+  <p>A sheet called Issues with one row per issue: dates and times as real dates, numbers as numbers, times (estimates, time spent) in hours, the header frozen and filterable, and a link to each issue in the last column. Optional sheets list every comment and every work log entry, one row each.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li><strong>How many issues</strong>: 500 for issues in full, 5,000 for a table, 20,000 for Excel. If a search finds more, Handout says so before you start and takes the first ones in the search's order.</li>
+    <li><strong>Characters in PDF</strong>: the PDF font covers Latin, Greek, Cyrillic and Vietnamese writing. Other characters (Chinese, Japanese, Korean, Arabic, Hebrew, Thai and others) show as � in a PDF, and emoji are left out; Handout says how many after the export. Word and Excel files keep every character, because they use the fonts on the reader's computer.</li>
+    <li><strong>Pictures</strong>: up to 150 per file, at most 1,600 pixels on the long side. A picture Jira does not give out shows as its file name. Pictures linked from other websites show as their address.</li>
+    <li><strong>What you can see</strong>: each person exports only the issues and fields they may see in Jira.</li>
+    <li><strong>Macros and app content</strong>: content that other apps put into an issue's description is shown as its text where Jira provides one, and left out otherwise.</li>
+  </ul>
+
+  <h2>Messages you may see</h2>
+  <table>
+    <tr><th scope="row">Error in the JQL Query</th><td>The search has a mistake. Jira's message says where.</td></tr>
+    <tr><th scope="row">Unbounded JQL queries are not allowed</th><td>Jira needs at least one condition, such as a project. Add one to the search.</td></tr>
+    <tr><th scope="row">This file takes the first …</th><td>The search finds more issues than this kind of file takes. Narrow it, or choose Excel, which takes the most.</td></tr>
+    <tr><th scope="row">… could not be read</th><td>Some issues were deleted meanwhile, or you are not allowed to see them. They are left out.</td></tr>
+    <tr><th scope="row">… needs a licence</th><td>The trial or subscription has ended. A Jira admin can renew it under Apps, Manage apps.</td></tr>
+  </table>
+
+  <h2>Privacy</h2>
+  <p>Handout reads issues as the person exporting, builds the file in that person's browser and stores nothing. Details in <a href="security.html">Security</a> and <a href="privacy.html">Privacy</a>.</p>
+</main>
+
+<footer><div class="bar"><span>Handout is made by Mehrdad Salimitari.</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>
